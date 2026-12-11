@@ -203,9 +203,48 @@ jobs:
       - env:
           RESULT: ${{ needs.fleurs-turbo.result }}
         run: test "$RESULT" = success
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      diagnostic: ${{ steps.container.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build offline test image
+        run: docker build --target bench -t media-bench:local .
+      - id: container
+        name: Run existing tests without network or root
+        shell: bash
+        run: |
+          set -euo pipefail
+          bytes=$(docker image inspect media-bench:local --format '{{.Size}}')
+          echo "result=image ${bytes} bytes; offline test pending" >> "$GITHUB_OUTPUT"
+          docker run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges \
+            --memory=6g --cpus=2 --pids-limit=256 \
+            --tmpfs /tmp:rw,size=1024m,mode=1777 \
+            --tmpfs /work:rw,size=512m,uid=10001,gid=10001,mode=0700 \
+            media-bench:local sh -ec '
+              test "$(id -u)" = 10001
+              python /tests/montage_bench.py
+              python -c "import json; r=json.load(open(\"montage-report.json\")); assert r[\"makemyclip\"][\"status\"] == \"completed\" and r[\"makemyclip\"][\"wrong\"] == 0"
+              python /tests/speech_bench.py
+            '
+          echo "result=offline montage+speech passed; image ${bytes} bytes" >> "$GITHUB_OUTPUT"
+  container-diagnostic:
+    name: Container (${{ needs.container.outputs.diagnostic }})
+    needs: container
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - env:
+          RESULT: ${{ needs.container.result }}
+        run: test "$RESULT" = success
   verdict:
     name: media-bench
-    needs: [compare, speech, montage, fleurs-small, fleurs-turbo]
+    needs: [compare, speech, montage, fleurs-small, fleurs-turbo, container]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 2
@@ -217,4 +256,5 @@ jobs:
           MONTAGE_RESULT: ${{ needs.montage.result }}
           FLEURS_SMALL: ${{ needs.fleurs-small.result }}
           FLEURS_TURBO: ${{ needs.fleurs-turbo.result }}
-        run: test "$MATRIX_RESULT" = success && test "$SPEECH_RESULT" = success && test "$MONTAGE_RESULT" = success && test "$FLEURS_SMALL" = success && test "$FLEURS_TURBO" = success
+          CONTAINER_RESULT: ${{ needs.container.result }}
+        run: test "$MATRIX_RESULT" = success && test "$SPEECH_RESULT" = success && test "$MONTAGE_RESULT" = success && test "$FLEURS_SMALL" = success && test "$FLEURS_TURBO" = success && test "$CONTAINER_RESULT" = success

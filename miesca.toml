@@ -11,3 +11,4 @@ kola = "usie"
 "file:speech_bench.py" = { faza = "asadak", rola = "prajava" }
 "file:montage_bench.py" = { faza = "asadak", rola = "prajava" }
 "file:fleurs_bench.py" = { faza = "asadak", rola = "prajava" }
+"file:Dockerfile" = { faza = "asadak", rola = "prajava" }
