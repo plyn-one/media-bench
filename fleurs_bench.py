@@ -26,7 +26,7 @@ def diagnostic(value):
             f.write("result=" + value + "\n")
 
 def samples(config):
-    path = hf_hub_download(DATASET, filename=f"{config}/test-00000-of-00001.parquet",
+    path = hf_hub_download(DATASET, filename=f"parquet-data/{config}/test-00000-of-00001.parquet",
                            repo_type="dataset", revision=DATA_REVISION)
     table = pq.ParquetFile(path)
     n = table.metadata.num_rows
