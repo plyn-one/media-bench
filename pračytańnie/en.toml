@@ -5,7 +5,6 @@
 ["samaadrasavańnie"]
 "file:AGENTS.md" = "the orientation of this place, written by plyn.dojlid"
 "file:miesca.toml" = "the registry of this place: the answers of its constituents"
-"file:śled.toml" = "the work of this place, one zapis per krok"
 "dir:pračytańnie" = "the readings of this place, one file per language"
 "file:pračytańnie/en.toml" = "the readings of this place in English"
 "file:README.md" = "Test scope and usage"
