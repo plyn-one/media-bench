@@ -93,9 +93,45 @@ jobs:
         env:
           SPEECH_RESULT: ${{ needs.speech.result }}
         run: test "$SPEECH_RESULT" = success
+  montage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      diagnostic: ${{ steps.montage.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          npm install -g @makemyclip/editor@0.7.0
+      - id: montage
+        run: python3 montage_bench.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-montage-diagnostics
+          path: montage-report.json
+          retention-days: 7
+          if-no-files-found: warn
+  montage-diagnostic:
+    name: Montage diagnostics (${{ needs.montage.outputs.diagnostic }})
+    needs: montage
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Confirm independent comparison
+        env:
+          RESULT: ${{ needs.montage.result }}
+        run: test "$RESULT" = success
   verdict:
     name: media-bench
-    needs: [compare, speech]
+    needs: [compare, speech, montage]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 2
@@ -104,4 +140,5 @@ jobs:
         env:
           MATRIX_RESULT: ${{ needs.compare.result }}
           SPEECH_RESULT: ${{ needs.speech.result }}
-        run: test "$MATRIX_RESULT" = success && test "$SPEECH_RESULT" = success
+          MONTAGE_RESULT: ${{ needs.montage.result }}
+        run: test "$MATRIX_RESULT" = success && test "$SPEECH_RESULT" = success && test "$MONTAGE_RESULT" = success

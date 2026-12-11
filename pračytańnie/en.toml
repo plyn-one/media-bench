@@ -11,3 +11,4 @@
 "file:README.md" = "Test scope and usage"
 "file:bench.py" = "Synthetic fixture and independent output checks"
 "file:speech_bench.py" = "Synthetic multilingual speech editing and local ASR diagnostics"
+"file:montage_bench.py" = "Independent synthetic frame-identity montage comparison"

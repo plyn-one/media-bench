@@ -9,3 +9,4 @@ kola = "usie"
 "file:README.md" = { faza = "asadak", rola = "prajava" }
 "file:bench.py" = { faza = "asadak", rola = "prajava" }
 "file:speech_bench.py" = { faza = "asadak", rola = "prajava" }
+"file:montage_bench.py" = { faza = "asadak", rola = "prajava" }
