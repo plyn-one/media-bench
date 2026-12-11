@@ -8,3 +8,4 @@ kola = "usie"
 "file:pračytańnie/en.toml" = { faza = "ściah", rola = "prajava" }
 "file:README.md" = { faza = "asadak", rola = "prajava" }
 "file:bench.py" = { faza = "asadak", rola = "prajava" }
+"file:speech_bench.py" = { faza = "asadak", rola = "prajava" }

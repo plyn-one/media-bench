@@ -39,9 +39,32 @@ jobs:
           uv run --project "${RUNNER_TEMP}/cutscene" cutscene doctor
       - name: Run generated fixture
         run: python3 bench.py ${{ matrix.tool }}
+  speech:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          python -m pip install faster-whisper==1.2.1
+          python -m pip freeze
+      - run: python speech_bench.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-speech-diagnostics
+          path: speech-report.json
+          retention-days: 7
+          if-no-files-found: warn
   verdict:
     name: media-bench
-    needs: compare
+    needs: [compare, speech]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 2
@@ -49,4 +72,5 @@ jobs:
       - name: Require all candidate jobs
         env:
           MATRIX_RESULT: ${{ needs.compare.result }}
-        run: test "$MATRIX_RESULT" = success
+          SPEECH_RESULT: ${{ needs.speech.result }}
+        run: test "$MATRIX_RESULT" = success && test "$SPEECH_RESULT" = success
