@@ -11,3 +11,5 @@ kola = "usie"
 "file:montage_bench.py" = { faza = "asadak", rola = "prajava" }
 "file:fleurs_bench.py" = { faza = "asadak", rola = "prajava" }
 "file:Dockerfile" = { faza = "asadak", rola = "prajava" }
+"file:media_job.py" = { faza = "asadak", rola = "prajava" }
+"file:job_bench.py" = { faza = "asadak", rola = "prajava" }

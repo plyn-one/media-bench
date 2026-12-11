@@ -14,6 +14,8 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
     && mkdir -p /work /opt/models \
     && chown media:media /work /opt/models
 ENV PATH="/opt/venv/bin:${PATH}" MAKEMYCLIP_FFMPEG_PATH=/usr/bin/ffmpeg HF_HOME=/opt/models
+COPY media_job.py /opt/media/media_job.py
+ENV PYTHONPATH=/opt/media
 USER media
 WORKDIR /work
 # Default only exposes the existing CLI; no HTTP endpoint or credentials.
@@ -23,7 +25,7 @@ FROM runtime AS bench
 USER root
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends espeak-ng \
     && rm -rf /var/lib/apt/lists/*
-COPY bench.py speech_bench.py montage_bench.py /tests/
+COPY bench.py speech_bench.py montage_bench.py job_bench.py /tests/
 USER media
 # Model fetched only in build stage; no user data, no inference API.
 RUN cd /tests && python -c "from speech_bench import MODEL,REVISION,snapshot_download; snapshot_download(MODEL, revision=REVISION, allow_patterns=['config.json','model.bin','tokenizer.json','vocabulary.*','preprocessor_config.json'])"

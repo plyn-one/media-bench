@@ -230,8 +230,9 @@ jobs:
               python /tests/montage_bench.py
               python -c "import json; r=json.load(open(\"montage-report.json\")); assert r[\"makemyclip\"][\"status\"] == \"completed\" and r[\"makemyclip\"][\"wrong\"] == 0"
               python /tests/speech_bench.py
+              timeout 600s python /tests/job_bench.py
             '
-          echo "result=offline montage+speech passed; image ${bytes} bytes" >> "$GITHUB_OUTPUT"
+          echo "result=offline montage+speech+job contract passed; image ${bytes} bytes" >> "$GITHUB_OUTPUT"
   container-diagnostic:
     name: Container (${{ needs.container.outputs.diagnostic }})
     needs: container
