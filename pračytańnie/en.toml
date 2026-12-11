@@ -12,3 +12,4 @@
 "file:bench.py" = "Synthetic fixture and independent output checks"
 "file:speech_bench.py" = "Synthetic multilingual speech editing and local ASR diagnostics"
 "file:montage_bench.py" = "Independent synthetic frame-identity montage comparison"
+"file:fleurs_bench.py" = "Pinned public FLEURS human speech model comparison"

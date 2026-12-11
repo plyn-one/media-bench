@@ -17,3 +17,7 @@ The speech test pins PyAV 18.1.0: faster-whisper 1.2.1 still passes the metadata
 ## Frame-identity comparison
 
 `montage_bench.py` generates 360 uniquely encoded synthetic frames and compares exact non-keyframe cuts in FFmpeg and the MakeMyClip native timeline. Decode output frames independently to identify wrong frames; independently check shape, duration, audio and decode, then test speed and supplied captions in MakeMyClip. The reference must match every frame. Candidate failures are explicitly reported as evidence; CI success means the comparison ran, not necessarily that the candidate passed. Captions are not checked for visual legibility; no speech recognition in this fixture.
+
+## Public human speech diagnostic
+
+FLEURS (Google, Conneau et al., 2022, https://huggingface.co/datasets/google/fleurs, CC BY 4.0) is used only as a public evaluation source, pinned by dataset revision. Eight fixed quantile rows from each EN/PL/RU/BE test split are evaluated independently by pinned small and large-v3-turbo CTranslate2 models, CPU int8, with identical settings. WER aggregates word edits over reference words; RTF is inference seconds divided by source audio seconds (excludes model loading and downloads). No audio or transcript is published, only row IDs and counts. This small, scripted-reading diagnostic is not a representative production accuracy estimate; test-set contamination of pretrained models is not ruled out. No remote inference.
