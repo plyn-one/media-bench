@@ -14,8 +14,7 @@ from faster_whisper import WhisperModel
 from huggingface_hub import snapshot_download
 from bench import ff, run, verify
 
-MODEL = "Systran/faster-whisper-small"
-REVISION = "536b0662742c02347bc0e980a01041f333bce120"
+from media_job import MODEL, REVISION, timestamp
 SAMPLES = {
     "en": ("Today we are testing a simple video editor.", "This sentence is not needed.", "The final video has subtitles."),
     "pl": ("Dzisiaj testujemy prosty montaż wideo.", "To zdanie jest niepotrzebne.", "Gotowy film ma napisy."),
@@ -35,12 +34,6 @@ def wer(reference, actual):
             next_row.append(min(row[j] + 1, next_row[-1] + 1, row[j-1] + (x != y)))
         row = next_row
     return row[-1] / len(a)
-
-def timestamp(ms):
-    h, rem = divmod(ms, 3600000)
-    m, rem = divmod(rem, 60000)
-    s, milli = divmod(rem, 1000)
-    return f"{h:02}:{m:02}:{s:02},{milli:03}"
 
 def stage(name):
     Path("speech-stage.txt").write_text(name, encoding="utf-8")

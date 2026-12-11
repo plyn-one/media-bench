@@ -14,3 +14,5 @@
 "file:montage_bench.py" = "Independent synthetic frame-identity montage comparison"
 "file:fleurs_bench.py" = "Pinned public FLEURS human speech model comparison"
 "file:Dockerfile" = "Experimental offline media runtime and test stage"
+"file:media_job.py" = "Bounded experimental declarative offline media job adapter"
+"file:job_bench.py" = "Synthetic job contract positive and negative tests"
