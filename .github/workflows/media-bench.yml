@@ -40,6 +40,8 @@ jobs:
       - name: Run generated fixture
         run: python3 bench.py ${{ matrix.tool }}
   speech:
+    outputs:
+      diagnostic: ${{ steps.diagnostic.outputs.value }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -55,6 +57,23 @@ jobs:
           python -m pip install faster-whisper==1.2.1
           python -m pip freeze
       - run: python speech_bench.py
+      - name: Summarize synthetic diagnostics
+        id: diagnostic
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re
+          from pathlib import Path
+          if Path("speech-report.json").exists():
+              data = json.loads(Path("speech-report.json").read_text())
+              value = " ".join(f"{r['language']} WER={r['wer']:.0%} {r['asr_seconds']:.1f}s" for r in data["results"])
+          elif Path("speech-stage.txt").exists():
+              value = re.sub(r"[^a-zA-Z0-9_-]", "", Path("speech-stage.txt").read_text())[:100]
+          else:
+              value = "setup-or-import"
+          print("value=" + value)
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -62,6 +81,17 @@ jobs:
           path: speech-report.json
           retention-days: 7
           if-no-files-found: warn
+  speech-diagnostic:
+    name: Speech diagnostics (${{ needs.speech.outputs.diagnostic }})
+    needs: speech
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Confirm speech result
+        env:
+          SPEECH_RESULT: ${{ needs.speech.result }}
+        run: test "$SPEECH_RESULT" = success
   verdict:
     name: media-bench
     needs: [compare, speech]
