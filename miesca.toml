@@ -6,3 +6,5 @@ kola = "usie"
 "file:śled.toml" = { faza = "ściah", rola = "ruch" }
 "dir:pračytańnie" = { faza = "ściah", rola = "prajava" }
 "file:pračytańnie/en.toml" = { faza = "ściah", rola = "prajava" }
+"file:README.md" = { faza = "asadak", rola = "prajava" }
+"file:bench.py" = { faza = "asadak", rola = "prajava" }

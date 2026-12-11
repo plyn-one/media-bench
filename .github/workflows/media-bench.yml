@@ -1,0 +1,41 @@
+name: Synthetic media compatibility
+on:
+  push:
+    branches:
+      - 'agent/media-bench-*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [baseline, makemyclip, cutscene]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version
+      - uses: actions/setup-node@v4
+        if: matrix.tool == 'makemyclip'
+        with:
+          node-version: '24'
+      - if: matrix.tool == 'makemyclip'
+        run: |
+          npm install -g @makemyclip/editor@0.7.0
+          clip --help
+      - if: matrix.tool == 'cutscene'
+        run: |
+          python3 -m pip install --user --break-system-packages uv
+          git clone --depth 1 https://github.com/BryceOB13/cutscene.git "${RUNNER_TEMP}/cutscene"
+          git -C "${RUNNER_TEMP}/cutscene" rev-parse HEAD
+          echo "CUTSCENE_PROJECT=${RUNNER_TEMP}/cutscene" >> "$GITHUB_ENV"
+          uv run --project "${RUNNER_TEMP}/cutscene" cutscene doctor
+      - name: Run generated fixture
+        run: python3 bench.py ${{ matrix.tool }}

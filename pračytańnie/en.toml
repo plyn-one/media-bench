@@ -8,3 +8,5 @@
 "file:śled.toml" = "the work of this place, one zapis per krok"
 "dir:pračytańnie" = "the readings of this place, one file per language"
 "file:pračytańnie/en.toml" = "the readings of this place in English"
+"file:README.md" = "Test scope and usage"
+"file:bench.py" = "Synthetic fixture and independent output checks"
