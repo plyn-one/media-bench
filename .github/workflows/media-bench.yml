@@ -232,7 +232,8 @@ jobs:
               python /tests/speech_bench.py
               timeout 600s python /tests/job_bench.py
             '
-          echo "result=offline montage+speech+job contract passed; image ${bytes} bytes" >> "$GITHUB_OUTPUT"
+          python3 frame_bench.py
+          echo "result=offline montage+speech+job contract+two-frame lifecycle passed; image ${bytes} bytes" >> "$GITHUB_OUTPUT"
   container-diagnostic:
     name: Container (${{ needs.container.outputs.diagnostic }})
     needs: container

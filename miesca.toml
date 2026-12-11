@@ -13,3 +13,5 @@ kola = "usie"
 "file:Dockerfile" = { faza = "asadak", rola = "prajava" }
 "file:media_job.py" = { faza = "asadak", rola = "prajava" }
 "file:job_bench.py" = { faza = "asadak", rola = "prajava" }
+"file:frame_model.py" = { faza = "asadak", rola = "prajava" }
+"file:frame_bench.py" = { faza = "asadak", rola = "prajava" }

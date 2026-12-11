@@ -15,3 +15,5 @@
 "file:Dockerfile" = "Experimental offline media runtime and test stage"
 "file:media_job.py" = "Bounded experimental declarative offline media job adapter"
 "file:job_bench.py" = "Synthetic job contract positive and negative tests"
+"file:frame_model.py" = "Synthetic frame-local queue and immutable object reference model"
+"file:frame_bench.py" = "Two-frame synthetic lifecycle and separate real container tests"
