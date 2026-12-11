@@ -2,7 +2,7 @@ name: Synthetic media compatibility
 on:
   push:
     branches:
-      - 'agent/media-bench-*'
+      - 'agent/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,3 +39,14 @@ jobs:
           uv run --project "${RUNNER_TEMP}/cutscene" cutscene doctor
       - name: Run generated fixture
         run: python3 bench.py ${{ matrix.tool }}
+  verdict:
+    name: media-bench
+    needs: compare
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require all candidate jobs
+        env:
+          MATRIX_RESULT: ${{ needs.compare.result }}
+        run: test "$MATRIX_RESULT" = success
