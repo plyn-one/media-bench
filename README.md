@@ -11,3 +11,5 @@ Run locally in an isolated Linux environment: `python3 bench.py baseline`. The t
 ## Speech pipeline
 
 Generate four short speech fixtures (en, pl, ru, be) locally with eSpeak NG. Keep the first and third phrases, accelerate 1.15x, reframe, transcribe the edited audio using faster-whisper 1.2.1 and the pinned multilingual small model (536b0662742c02347bc0e980a01041f333bce120), and burn the resulting SRT. The test verifies timing bounds, decode, dimensions, duration and source immutability. Per-language word error rate and inference time are diagnostic, not accuracy acceptance criteria; synthetic speech and specified language are not representative of real users. Subtitle readability and pitch preservation require separate tests. The CI artifact contains only generated text and diagnostics; no input or output video is published. Python transitive versions are logged, not yet locked.
+
+The speech test pins PyAV 18.1.0: faster-whisper 1.2.1 still passes the metadata_errors argument removed in PyAV 19. See upstream SYSTRAN/faster-whisper PR #1495. This is a dependency compatibility constraint, not a change to the ASR acceptance checks.
