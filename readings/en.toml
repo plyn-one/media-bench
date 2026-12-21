@@ -3,8 +3,6 @@ entry = "A public experimental fixture for headless media tool compatibility. It
 directions = "Compare existing tools on generated media; no production workloads or owner files."
 
 [parts]
-"file:AGENTS.md" = "what an agent is told to expect before it starts"
-"file:CLAUDE.md" = "points Claude to AGENTS.md"
 "file:place.toml" = "the place's group on the map, its directions and the folders it leaves unread"
 "dir:readings" = "the readings of this place, one file per language"
 "file:readings/en.toml" = "the readings of this place in English"
