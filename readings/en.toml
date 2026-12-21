@@ -1,12 +1,13 @@
-["apisańnie"]
-"uvachod" = "A public experimental fixture for headless media tool compatibility. It holds only synthetic inputs and public test code."
-"kirunak" = "Compare existing tools on generated media; no production workloads or owner files."
+[description]
+entry = "A public experimental fixture for headless media tool compatibility. It holds only synthetic inputs and public test code."
+directions = "Compare existing tools on generated media; no production workloads or owner files."
 
-["samaadrasavańnie"]
-"file:AGENTS.md" = "the orientation of this place, written by plyn.dojlid"
-"file:miesca.toml" = "the registry of this place"
-"dir:pračytańnie" = "the readings of this place, one file per language"
-"file:pračytańnie/en.toml" = "the readings of this place in English"
+[parts]
+"file:AGENTS.md" = "what an agent is told to expect before it starts"
+"file:CLAUDE.md" = "points Claude to AGENTS.md"
+"file:place.toml" = "the place's group on the map, its directions and the folders it leaves unread"
+"dir:readings" = "the readings of this place, one file per language"
+"file:readings/en.toml" = "the readings of this place in English"
 "file:README.md" = "Test scope and usage"
 "file:bench.py" = "Synthetic fixture and independent output checks"
 "file:speech_bench.py" = "Synthetic multilingual speech editing and local ASR diagnostics"
