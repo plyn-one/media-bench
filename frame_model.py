@@ -1,4 +1,4 @@
-"""Synthetic frame-local controller. Not a Klučnik implementation or production API."""
+"""Synthetic frame-local controller. Not a Klucnik implementation or production API."""
 import hashlib
 import json
 from pathlib import Path
